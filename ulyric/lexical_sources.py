@@ -21,6 +21,14 @@ RAW_RU = {'разг.':'colloquial', 'книжн.':'bookish', 'высок.':'elev
           'устар.':'archaic', 'старин.':'archaic', 'прост.':'vernacular',
           'жарг.':'slang', 'сленг.':'slang', 'неол.':'neologism',
           'церк.':'church', 'библейск.':'biblical', 'богосл.':'theological'}
+# Explicit sense categories observed in the Russian extraction.
+RU_SENSE_CATEGORIES = {
+    'Поэтические выражения/ru': 'poetic',
+    'Возвышенные выражения/ru': 'elevated',
+    'Устаревшие выражения/ru': 'archaic',
+    'Разговорные выражения/ru': 'colloquial',
+    'Жаргонизмы/ru': 'slang',
+}
 OC = {'Infr':'colloquial', 'Arch':'archaic', 'Slng':'slang'}
 RUSSIAN = re.compile(r"[а-яё]+(?:[-\u2011'’][а-яё]+)*", re.IGNORECASE)
 
@@ -48,6 +56,9 @@ def source_markers(entry, sense, edition):
         if tag in STYLE and not (edition == 'ru' and tag == 'literary'):
             yield STYLE[tag], 'sense tag=' + tag
     if edition == 'ru':
+        for name in sense.get('categories', []):
+            if isinstance(name, str) and name in RU_SENSE_CATEGORIES:
+                yield RU_SENSE_CATEGORIES[name], 'sense category=' + name
         for tag in sense.get('raw_tags', []):
             if tag in RAW_RU:
                 yield RAW_RU[tag], 'sense raw_tag=' + tag
