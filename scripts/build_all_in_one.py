@@ -6,6 +6,7 @@ FILES = [
     "00_MASTER_AGENT.md",
     "AGENTS.md",
     "AUTHOR_CONTENT_POLICY.md",
+    "WORK_SESSION_PROTOCOL.md",
     "01_PROJECT_SYSTEM.md",
     "02_ORCHESTRATOR_AGENT.md",
     "03_RHYME_AGENT.md",

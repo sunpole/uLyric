@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0 — 2026-12-05
+
+- Ten-pair literary sessions with a private checkpoint and ready continuation prompt on pair ten.
+- Short tagged private journal entries after literary turns; distinguish author approval from assistant interpretation.
+- Direct documentation updates; removed automated ALL_IN_ONE build workflow.
+- macOS-first literary workflow without terminal commands.
+
 ## 2.1.1 — 2026-12-05
 
 - Enforced the technical-only public repository boundary, including GitHub discussions, CI logs and artifacts.

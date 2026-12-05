@@ -1,7 +1,7 @@
 # uLyric version
 
-**Current version: 2.1.1**
+**Current version: 2.2.0**
 
 Released: 2026-12-05
 
-Focus: technical-only public repository, private author archive boundary, macOS file-first workflow, and synchronized agent instructions.
+Focus: ten-pair literary sessions, tagged private work journals, direct documentation updates without GitHub Actions.
