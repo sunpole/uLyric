@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.0 — 2026-12-05
+
+- Added poem-passport methodology, private index and reproducible counting rules.
+- Separated literary interpretations from author-confirmed notes; explicit unknown states and version tracking.
+- Added corpus and collection reporting, author-centred editorial recommendations, and regression checks.
+- Synchronized routing, QA, user guide, fallback and project instructions without GitHub Actions.
+
 ## 2.2.0 — 2026-12-05
 
 - Ten-pair literary sessions with a private checkpoint and ready continuation prompt on pair ten.

@@ -27,6 +27,7 @@ FILES = [
     "18_FEEDBACK_LOOP.md",
     "19_FAILURE_RECOVERY.md",
     "20_USER_GUIDE.md",
+    "21_POEM_PASSPORT_AGENT.md",
 ]
 
 parts = ["# uLyric — полный комплект агентов и правил\n"]
