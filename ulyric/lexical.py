@@ -121,6 +121,7 @@ def review_candidates(tokens, proposals, decisions=(), reviews=()):
     """Explicit human/context decisions; no inference of a word's meaning.
     Rejections are retained separately, not silently counted as neutral.
     """
+    tokens, decisions = list(tokens), list(decisions)
     proposals = deepcopy(list(proposals))
     apply(tokens, proposals)
     by_key = {(x['category'], tuple(x['token_ids'])): x for x in proposals}
