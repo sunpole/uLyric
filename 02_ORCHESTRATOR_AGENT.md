@@ -117,3 +117,10 @@
 
 Передай результат в QA_CRITIC.
 Без QA_CRITIC итог не считается готовым.
+
+## Морфология, лексика и корпус (2.4.0, разработка)
+Новые роли: MORPHOLOGY — [22_MORPHOLOGY_AGENT.md](22_MORPHOLOGY_AGENT.md); LEXICON — [23_LEXICON_AGENT.md](23_LEXICON_AGENT.md); CORPUS_ANALYTICS — [24_CORPUS_ANALYTICS_AGENT.md](24_CORPUS_ANALYTICS_AGENT.md).
+- «части речи», «леммы», «морфология» → MASTER → ORCHESTRATOR → POEM_PASSPORT (для архива) → MORPHOLOGY → QA_CRITIC.
+- «частотность», «словарь», «лексика», «повторы» → MORPHOLOGY (или проверенная существующая разметка) → LEXICON → QA_CRITIC.
+- «сравни сборники/годы», «статистика корпуса» → POEM_PASSPORT → CORPUS_ANALYTICS → QA_CRITIC, при необходимости MORPHOLOGY/LEXICON для отсутствующих измерений только по запросу и после допуска анализатора.
+- [MORPHOLOGY_LEXICON_METHOD.md](MORPHOLOGY_LEXICON_METHOD.md) — обязательные правила, версии, формулы, проверка неоднозначностей. Точная схема и данные — только Private. Не обещать анализ до фактического запуска; не менять исходные тексты, не присваивать unknown ноль, показывать покрытие, не подменять измерения интерпретациями. Сверять актуальный GitHub перед архивной операцией; закреплённые старые источники не считаются автоматически обновлёнными.

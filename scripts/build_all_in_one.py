@@ -28,6 +28,10 @@ FILES = [
     "19_FAILURE_RECOVERY.md",
     "20_USER_GUIDE.md",
     "21_POEM_PASSPORT_AGENT.md",
+    "22_MORPHOLOGY_AGENT.md",
+    "23_LEXICON_AGENT.md",
+    "24_CORPUS_ANALYTICS_AGENT.md",
+    "MORPHOLOGY_LEXICON_METHOD.md",
 ]
 
 parts = ["# uLyric — полный комплект агентов и правил\n"]

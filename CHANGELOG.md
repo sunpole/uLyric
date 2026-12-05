@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 2.4.0
+
+- P02: formalized morphology/lexicon rules, metric definitions, ambiguity handling, regression expectations and routing. No corpus analysis or release performed. See DEVELOPMENT_STATUS.md.
+
 ## 2.3.0 — 2026-12-05
 
 - Added poem-passport methodology, private index and reproducible counting rules.

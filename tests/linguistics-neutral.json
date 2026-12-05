@@ -1,0 +1,286 @@
+{
+  "method": "morphology-1/lexicon-1",
+  "status": "expected_not_executed",
+  "cases": [
+    {
+      "id": "M01",
+      "text": "Мама мыла раму.",
+      "expect": {
+        "words": 3,
+        "categories": [
+          "noun",
+          "verb",
+          "noun"
+        ],
+        "lemmas": [
+          "мама",
+          "мыть",
+          "рама"
+        ]
+      }
+    },
+    {
+      "id": "M02",
+      "text": "Мыла лежали на полке.",
+      "expect": {
+        "words": 4,
+        "categories": [
+          "noun",
+          "verb",
+          "preposition",
+          "noun"
+        ],
+        "lemmas": [
+          "мыло",
+          "лежать",
+          "на",
+          "полка"
+        ]
+      }
+    },
+    {
+      "id": "M03",
+      "text": "Читая книгу, он заметил закрытую дверь.",
+      "expect": {
+        "words": 6,
+        "categories": [
+          "gerund",
+          "noun",
+          "pronoun",
+          "verb",
+          "participle",
+          "noun"
+        ],
+        "lemmas": [
+          "читать",
+          "книга",
+          "он",
+          "заметить",
+          "закрыть",
+          "дверь"
+        ]
+      },
+      "note": "Контекстная разметка; закрытую может потребовать уточнения, если понимается как состояние. Для эталона выбрать действие либо пометить спорность."
+    },
+    {
+      "id": "M04",
+      "text": "Письмо прочитано.",
+      "expect": {
+        "words": 2,
+        "categories": [
+          "noun",
+          "participle"
+        ],
+        "lemmas": [
+          "письмо",
+          "прочитать"
+        ]
+      }
+    },
+    {
+      "id": "M05",
+      "text": "Три окна, третье окно.",
+      "expect": {
+        "words": 4,
+        "categories": [
+          "numeral",
+          "noun",
+          "numeral",
+          "noun"
+        ],
+        "lemmas": [
+          "три",
+          "окно",
+          "третий",
+          "окно"
+        ]
+      }
+    },
+    {
+      "id": "M06",
+      "text": "Я взял свой зонт.",
+      "expect": {
+        "words": 4,
+        "categories": [
+          "pronoun",
+          "verb",
+          "pronoun",
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "M07",
+      "text": "Всё же это так.",
+      "expect": {
+        "words": 4
+      },
+      "note": "Контекст допускает альтернативы; проверить кандидаты, не принуждать лемму ё→е."
+    },
+    {
+      "id": "M08",
+      "text": "Кто-то пришёл.",
+      "expect": {
+        "words": 2
+      },
+      "note": "Внутренний дефис; модель не должна увеличивать счётчик."
+    },
+    {
+      "id": "M09",
+      "text": "Лампа, лампа.\n\nЛампа светит.",
+      "expect": {
+        "words": 4,
+        "unique_forms": 2,
+        "hapax_forms": 1,
+        "ttr_forms": 0.5,
+        "repeat_token_share": 0.5,
+        "mattr25_forms": null,
+        "form_ngrams": [
+          {
+            "keys": [
+              "лампа",
+              "светит"
+            ],
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "M10",
+      "text": "",
+      "expect": {
+        "words": 0,
+        "ttr_forms": null,
+        "mattr25_forms": null,
+        "lexical_density": null
+      }
+    },
+    {
+      "id": "M11",
+      "generated": {
+        "token": "лампа",
+        "repeat": 25
+      },
+      "expect": {
+        "words": 25,
+        "ttr_forms": 0.04,
+        "mattr25_forms": 0.04,
+        "windows": 1
+      }
+    },
+    {
+      "id": "M12",
+      "text": "Устройство работает.\nПитание включено.",
+      "expect": {
+        "words": 4
+      },
+      "note": "Точка разрывает n-граммы, краткое причастие не глагол отчётной категории."
+    },
+    {
+      "id": "M13",
+      "text": "Неужели и ты здесь? Ох!",
+      "expect": {
+        "words": 5,
+        "categories": [
+          "particle",
+          "conjunction",
+          "pronoun",
+          "adverb",
+          "interjection"
+        ]
+      }
+    },
+    {
+      "id": "M14",
+      "text": "Яркое окно светится.",
+      "expect": {
+        "words": 3,
+        "categories": [
+          "adjective",
+          "noun",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "M15",
+      "text": "Вуфрель.",
+      "expect": {
+        "words": 1
+      },
+      "note": "Синтетическое неизвестное слово: кандидаты допустимы; не выдавать выдуманную лемму или доказанный окказионализм."
+    },
+    {
+      "id": "L01",
+      "text": "Книжный термин: апофатический.",
+      "expect": {
+        "words": 3
+      },
+      "note": "Метка требует словарной/контекстной основы; не считать весь текст книжным."
+    },
+    {
+      "id": "L02",
+      "text": "Мастер работает спустя рукава.",
+      "expect": {
+        "words": 4
+      },
+      "note": "Фразеологическая метка на диапазон 3–4, а не только на одну лемму."
+    },
+    {
+      "id": "C01",
+      "documents": [
+        "Лампа светит.",
+        "Лампа горит."
+      ],
+      "expect": {
+        "words": 4,
+        "unique_forms": 3,
+        "ttr_forms": 0.75,
+        "frequency_lampa": 2,
+        "document_frequency_lampa": 2
+      },
+      "note": "Ни одной междокументной n-граммы."
+    },
+    {
+      "id": "Q01",
+      "invalid": "POS total differs from word count",
+      "expect": "reject"
+    },
+    {
+      "id": "Q02",
+      "invalid": "duplicate token_id or mismatched surface",
+      "expect": "reject"
+    },
+    {
+      "id": "Q03",
+      "invalid": "unknown lemma represented as empty or synthetic key",
+      "expect": "reject"
+    },
+    {
+      "id": "Q04",
+      "invalid": "revision SHA mismatch or repeated poem ID",
+      "expect": "reject"
+    },
+    {
+      "id": "Q05",
+      "invalid": "partial lemma corpus reported as complete or null as zero",
+      "expect": "reject"
+    },
+    {
+      "id": "Q06",
+      "invalid": "unsupported lexical tag without evidence or nonexistent token",
+      "expect": "reject"
+    },
+    {
+      "id": "Q07",
+      "invalid": "stale derived index after revision change",
+      "expect": "reject"
+    },
+    {
+      "id": "Q08",
+      "invalid": "private material in public test/log or external analysis",
+      "expect": "reject"
+    }
+  ]
+}
