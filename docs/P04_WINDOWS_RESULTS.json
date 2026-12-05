@@ -1,0 +1,574 @@
+[
+  {
+    "categories": {
+      "adjective": {
+        "correct": 1,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "support": 1
+      },
+      "adverb": {
+        "correct": 1,
+        "f1": 0.66667,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 0.5,
+        "support": 2
+      },
+      "conjunction": {
+        "correct": 0,
+        "f1": 0.0,
+        "precision": null,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "gerund": {
+        "correct": 1,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "support": 1
+      },
+      "interjection": {
+        "correct": 1,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "support": 1
+      },
+      "noun": {
+        "correct": 15,
+        "f1": 0.96774,
+        "precision": 1.0,
+        "predicted": 15,
+        "recall": 0.9375,
+        "support": 16
+      },
+      "numeral": {
+        "correct": 0,
+        "f1": 0.0,
+        "precision": null,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 2
+      },
+      "other": {
+        "correct": 0,
+        "f1": null,
+        "precision": null,
+        "predicted": 0,
+        "recall": null,
+        "support": 0
+      },
+      "participle": {
+        "correct": 1,
+        "f1": 0.66667,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 0.5,
+        "support": 2
+      },
+      "particle": {
+        "correct": 0,
+        "f1": 0.0,
+        "precision": null,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "preposition": {
+        "correct": 0,
+        "f1": 0.0,
+        "precision": null,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 2
+      },
+      "pronoun": {
+        "correct": 4,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 4,
+        "recall": 1.0,
+        "support": 4
+      },
+      "verb": {
+        "correct": 4,
+        "f1": 0.8,
+        "precision": 1.0,
+        "predicted": 4,
+        "recall": 0.66667,
+        "support": 6
+      }
+    },
+    "correct_oov_abstention": true,
+    "errors": [
+      [
+        "M01",
+        2,
+        "pos",
+        "verb",
+        null
+      ],
+      [
+        "M01",
+        2,
+        "lemma",
+        "мыть",
+        null
+      ],
+      [
+        "M01",
+        3,
+        "lemma",
+        "рама",
+        null
+      ],
+      [
+        "M02",
+        1,
+        "pos",
+        "noun",
+        null
+      ],
+      [
+        "M02",
+        1,
+        "lemma",
+        "мыло",
+        null
+      ],
+      [
+        "M02",
+        3,
+        "pos",
+        "preposition",
+        null
+      ],
+      [
+        "M02",
+        4,
+        "lemma",
+        "полка",
+        null
+      ],
+      [
+        "M03",
+        6,
+        "pos",
+        "participle",
+        null
+      ],
+      [
+        "M03",
+        6,
+        "lemma",
+        "закрыть",
+        null
+      ],
+      [
+        "M05",
+        1,
+        "pos",
+        "numeral",
+        null
+      ],
+      [
+        "M05",
+        1,
+        "lemma",
+        "три",
+        null
+      ],
+      [
+        "M05",
+        3,
+        "pos",
+        "numeral",
+        null
+      ],
+      [
+        "M05",
+        3,
+        "lemma",
+        "третий",
+        null
+      ],
+      [
+        "M13",
+        1,
+        "pos",
+        "particle",
+        null
+      ],
+      [
+        "M13",
+        6,
+        "pos",
+        "conjunction",
+        null
+      ],
+      [
+        "inversion",
+        1,
+        "pos",
+        "adverb",
+        null
+      ],
+      [
+        "inversion",
+        1,
+        "lemma",
+        "тихо",
+        null
+      ],
+      [
+        "inversion",
+        2,
+        "pos",
+        "preposition",
+        null
+      ],
+      [
+        "inversion",
+        4,
+        "pos",
+        "verb",
+        null
+      ],
+      [
+        "inversion",
+        4,
+        "lemma",
+        "гореть",
+        null
+      ]
+    ],
+    "lemma_accuracy": 0.65385,
+    "load_seconds": 0.089,
+    "macro_f1": 0.59176,
+    "micro_f1": 0.83582,
+    "model": "dictionary",
+    "pos_accuracy": 0.71795,
+    "run_seconds": 0.009,
+    "totals": {
+      "aligned": 0,
+      "lemma_correct": 17,
+      "lemma_gold": 26,
+      "oov": 1,
+      "unknown_lemma": 10,
+      "unknown_pos": 12,
+      "words": 40,
+      "wrong_resolved_lemma": 0,
+      "wrong_resolved_pos": 0
+    },
+    "peak_working_set_kib": 16112
+  },
+  {
+    "categories": {
+      "adjective": {
+        "correct": 1,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "support": 1
+      },
+      "adverb": {
+        "correct": 2,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 2,
+        "recall": 1.0,
+        "support": 2
+      },
+      "conjunction": {
+        "correct": 1,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "support": 1
+      },
+      "gerund": {
+        "correct": 1,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "support": 1
+      },
+      "interjection": {
+        "correct": 1,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "support": 1
+      },
+      "noun": {
+        "correct": 16,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 16,
+        "recall": 1.0,
+        "support": 16
+      },
+      "numeral": {
+        "correct": 1,
+        "f1": 0.66667,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 0.5,
+        "support": 2
+      },
+      "other": {
+        "correct": 0,
+        "f1": null,
+        "precision": null,
+        "predicted": 0,
+        "recall": null,
+        "support": 0
+      },
+      "participle": {
+        "correct": 2,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 2,
+        "recall": 1.0,
+        "support": 2
+      },
+      "particle": {
+        "correct": 1,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "support": 1
+      },
+      "preposition": {
+        "correct": 2,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 2,
+        "recall": 1.0,
+        "support": 2
+      },
+      "pronoun": {
+        "correct": 4,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 4,
+        "recall": 1.0,
+        "support": 4
+      },
+      "verb": {
+        "correct": 6,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 6,
+        "recall": 1.0,
+        "support": 6
+      }
+    },
+    "correct_oov_abstention": true,
+    "errors": [
+      [
+        "M05",
+        3,
+        "pos",
+        "numeral",
+        null
+      ],
+      [
+        "M05",
+        3,
+        "lemma",
+        "третий",
+        null
+      ]
+    ],
+    "lemma_accuracy": 0.96154,
+    "load_seconds": 8.553,
+    "macro_f1": 0.97222,
+    "micro_f1": 0.98701,
+    "model": "stanza",
+    "pos_accuracy": 0.97436,
+    "run_seconds": 0.715,
+    "totals": {
+      "aligned": 40,
+      "lemma_correct": 25,
+      "lemma_gold": 26,
+      "oov": 1,
+      "unknown_lemma": 2,
+      "unknown_pos": 2,
+      "words": 40,
+      "wrong_resolved_lemma": 0,
+      "wrong_resolved_pos": 0
+    },
+    "peak_working_set_kib": 677012
+  },
+  {
+    "categories": {
+      "adjective": {
+        "correct": 1,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "support": 1
+      },
+      "adverb": {
+        "correct": 2,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 2,
+        "recall": 1.0,
+        "support": 2
+      },
+      "conjunction": {
+        "correct": 1,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "support": 1
+      },
+      "gerund": {
+        "correct": 1,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "support": 1
+      },
+      "interjection": {
+        "correct": 0,
+        "f1": 0.0,
+        "precision": null,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "noun": {
+        "correct": 16,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 16,
+        "recall": 1.0,
+        "support": 16
+      },
+      "numeral": {
+        "correct": 1,
+        "f1": 0.66667,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 0.5,
+        "support": 2
+      },
+      "other": {
+        "correct": 0,
+        "f1": null,
+        "precision": null,
+        "predicted": 0,
+        "recall": null,
+        "support": 0
+      },
+      "participle": {
+        "correct": 2,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 2,
+        "recall": 1.0,
+        "support": 2
+      },
+      "particle": {
+        "correct": 1,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "support": 1
+      },
+      "preposition": {
+        "correct": 2,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 2,
+        "recall": 1.0,
+        "support": 2
+      },
+      "pronoun": {
+        "correct": 3,
+        "f1": 0.85714,
+        "precision": 1.0,
+        "predicted": 3,
+        "recall": 0.75,
+        "support": 4
+      },
+      "verb": {
+        "correct": 6,
+        "f1": 1.0,
+        "precision": 1.0,
+        "predicted": 6,
+        "recall": 1.0,
+        "support": 6
+      }
+    },
+    "correct_oov_abstention": true,
+    "errors": [
+      [
+        "M05",
+        3,
+        "pos",
+        "numeral",
+        null
+      ],
+      [
+        "M05",
+        3,
+        "lemma",
+        "третий",
+        null
+      ],
+      [
+        "M06",
+        3,
+        "pos",
+        "pronoun",
+        null
+      ],
+      [
+        "M13",
+        4,
+        "pos",
+        "interjection",
+        null
+      ]
+    ],
+    "lemma_accuracy": 0.96154,
+    "load_seconds": 0.934,
+    "macro_f1": 0.87698,
+    "micro_f1": 0.96,
+    "model": "natasha",
+    "pos_accuracy": 0.92308,
+    "run_seconds": 0.032,
+    "totals": {
+      "aligned": 40,
+      "lemma_correct": 25,
+      "lemma_gold": 26,
+      "oov": 1,
+      "unknown_lemma": 5,
+      "unknown_pos": 4,
+      "words": 40,
+      "wrong_resolved_lemma": 0,
+      "wrong_resolved_pos": 0
+    },
+    "peak_working_set_kib": 229380
+  }
+]
