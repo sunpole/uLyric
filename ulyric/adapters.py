@@ -1,4 +1,6 @@
 """Optional local NLP adapters; never download models during analysis."""
+from functools import lru_cache
+
 from .core import candidate, key
 
 OC = dict(NOUN='noun', VERB='verb', INFN='verb', ADJF='adjective', ADJS='adjective', NPRO='pronoun', ADVB='adverb', NUMR='numeral', PRTF='participle', PRTS='participle', GRND='gerund', PREP='preposition', CONJ='conjunction', PRCL='particle', INTJ='interjection')
@@ -60,12 +62,27 @@ class Stanza:
         return spans
 
 
+class NatashaVocabulary:
+    def __init__(self):
+        from natasha.morph.vocab import MorphForm, CACHE_SIZE
+        from pymorphy3 import MorphAnalyzer
+
+        # Keep Natasha's OpenCorpora-to-UD mapping with a modern analyzer.
+        analyzer = MorphAnalyzer(lang='ru', result_type=MorphForm)
+        self.forms = lru_cache(maxsize=CACHE_SIZE)(analyzer.parse)
+
+    def lemmatize(self, word, pos, feats):
+        from natasha.morph.lemma import lemmatize
+
+        return lemmatize(self.forms, word, pos, feats)
+
+
 class Natasha:
     def __init__(self):
-        from natasha import Segmenter, NewsEmbedding, NewsMorphTagger, MorphVocab
+        from natasha import Segmenter, NewsEmbedding, NewsMorphTagger
         self.segmenter = Segmenter()
         self.tagger = NewsMorphTagger(NewsEmbedding())
-        self.vocab = MorphVocab()
+        self.vocab = NatashaVocabulary()
 
     def parse(self, body):
         from natasha import Doc

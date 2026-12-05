@@ -8,7 +8,7 @@
 - `python -m unittest discover -s tests -v` для нейтрального публичного набора.
 - `python -m ulyric.smoke_models --model pymorphy3 --models <local_dir> --fixtures tests/linguistics-neutral.json`; аналогично stanza и natasha. Smoke проверяет наличие реального выхода и инварианты, не измеряет точность. Сетевой guard Python не является системным firewall; в smoke используются только независимо созданные нейтральные примеры.
 - Приватный аудит и реальные схемы проверяются локально, без языковых моделей и без передачи текста внешним сервисам. Публичный отчёт не содержит закрытых данных. Пользователь возвращает минимальный технический TXT с результатами, версиями и статусами, без текстов, путей произведений и секретов.
-- Если одна модель не установилась или не запустилась, продолжать остальные независимые проверки; не подменять NOT_RUN на PASS. Natasha 1.6 зависит от pymorphy2; совместимость с Python 3.11+ требует отдельной проверки. Не применять непроверенные глобальные monkey patches.
+- Если одна модель не установилась или не запустилась, продолжать остальные независимые проверки; не подменять NOT_RUN на PASS. Natasha 1.6 по-прежнему устанавливает pymorphy2 как зависимость. В адаптере uLyric для лемматизации используется pymorphy3, с преобразованием тегов и выбором леммы средствами Natasha.
 - Никаких push, merge, миграций, изменения оригиналов или публикации во время локальной QA.
 
 Официальные источники: https://stanfordnlp.github.io/stanza/download_models.html ; https://github.com/natasha/natasha/issues/120 ; https://pymorphy3.readthedocs.io/ . Установленные версии фиксируются в отчёте. Критерии P03 в P03_ACCEPTANCE.md.
@@ -32,3 +32,21 @@ DOWNLOAD_STANZA_RU скрывает прогресс (verbose=False и захв�
 - Проверка кэша Stanza автономным smoke, при необходимости HTTPS-пробы raw.githubusercontent.com и huggingface.co, загрузка только tokenize,pos,lemma с видимым выводом. Две попытки по 300 секунд по умолчанию, connect/read timeout 15/45 секунд; --skip-download доступен. Проба страницы не доказывает доступность всех CDN-объектов. Таймаут дочернего процесса не является гарантией прекращения всех его возможных подпроцессов Windows.
 - Нейтральные тесты, pymorphy3, Natasha и Stanza, затем закрытые схемы и аудит; обычная ошибка или таймаут Stanza не блокирует последующие независимые проверки. Ctrl+C завершает текущий запуск. Приватный вывод не включается в общий TXT. Никаких push, merge, миграций, Actions или передачи авторских текстов моделям.
 - Проверены синтаксис Python и встроенных фрагментов, успешный и неуспешный subprocess, таймаут, независимое выполнение после таймаута, отказ при Public, целостность ZIP: PASS в доступной среде. Windows, реальные модели и реальный архив: NOT_RUN до локального отчёта. P03 остаётся 11/15; P03_LOCAL_QA=PASS не означает закрытие всех 15 возможностей. V3 не начата.
+
+## Подготовка Stanza и проверка Natasha на Windows
+
+Команды выполняются из технической копии ветки на Python выделенного окружения `P03-QA`.
+
+```powershell
+$qa = "$env:LOCALAPPDATA\uLyric\P03-QA"
+$python = "$qa\venv\Scripts\python.exe"
+& $python -m ulyric.prepare_stanza_ru --models "$qa\stanza_resources"
+& $python -m ulyric.prepare_stanza_ru --models "$qa\stanza_resources" --verify-only
+foreach ($model in 'stanza', 'natasha', 'pymorphy3') {
+    & $python -m ulyric.smoke_models --model $model --models "$qa\stanza_resources" --fixtures tests/linguistics-neutral.json
+}
+```
+
+Для подготовки Stanza нужен `curl`. Команда сверяет `resources.json` и шесть файлов с SHA-256 официального снимка, переиспользует исправный кэш и записывает каждый файл после проверки. Загрузка идёт по HTTPS с проверкой TLS, видимым прогрессом, возобновлением передачи после сетевого сбоя и ограничением времени на файл (`--timeout`, по умолчанию 1200 секунд). `--verify-only` читает кэш локально. Индекс взят из [stanfordnlp/stanza-resources](https://raw.githubusercontent.com/stanfordnlp/stanza-resources/101d0edc6fc05913d7f4ba3c1ab56f25ddb525fe/resources_1.15.0.json), веса и их SHA-256 из [закреплённой ревизии stanfordnlp/stanza-ru](https://huggingface.co/stanfordnlp/stanza-ru/tree/5cb6d5c9240c721af08c9a66edefdc9ea8dc4c0b/models).
+
+Комбинация пакетов Natasha для изолированных окружений Python 3.13 и 3.14: `natasha==1.6.0`, `pymorphy2==0.9.1`, `pymorphy3==2.0.6`, `slovnet==0.6.0`, `navec==0.10.0`. `pymorphy2` остаётся транзитивной зависимостью Natasha, но адаптер uLyric не инициализирует его анализатор. Штатный `MorphVocab()` в обеих версиях Python останавливается на отсутствующем `pkg_resources` с `setuptools==84.2.1`. Если передать pymorphy2 путь к установленному словарю и миновать обнаружение словаря, инициализация останавливается на удалённом `inspect.getargspec`. См. [задачу Natasha о совместимости](https://github.com/natasha/natasha/issues/120) и [историю setuptools](https://setuptools.pypa.io/en/latest/history.html).
