@@ -1,5 +1,6 @@
 import unittest
 from ulyric.lexical import apply, propose
+from ulyric.core import tokenize, resolve, candidate
 
 
 class Lexical(unittest.TestCase):
@@ -18,7 +19,10 @@ class Lexical(unittest.TestCase):
         self.assertEqual(r['coverage'],0)
 
     def test_local_proposal_not_confirmed(self):
-        labels=propose(self.tokens,[dict(lemmas=['лампа','светить'],category='phraseological',evidence=[self.source])])
+        body, words=tokenize(['Лампа светит ярко'])
+        tokens=[resolve(w,[candidate('noun', t['lemma'], 'test', raw={'known':True})])
+                for w,t in zip(words,self.tokens)]
+        labels=propose(tokens,[dict(lemmas=['лампа','светить'],category='phraseological',evidence=[self.source])],body=body,words=words)
         self.assertEqual(labels[0]['token_ids'],[1,2])
         self.assertEqual(labels[0]['status'],'provisional')
         self.assertEqual(apply(self.tokens,labels)['supported_counts'],{})

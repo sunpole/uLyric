@@ -1,6 +1,7 @@
 """Offline source-backed lexical proposals; absence of evidence is not neutrality."""
 from collections import Counter
 from copy import deepcopy
+from .core import validate_tokens
 
 CATEGORIES = frozenset('neutral colloquial bookish elevated poetic archaic church theological biblical phraseological vernacular slang neologism occasionalism'.split())
 MARKED = frozenset('colloquial bookish elevated poetic archaic vernacular slang'.split())
@@ -70,13 +71,17 @@ def apply(tokens, proposals=(), reviews=()):
                 complete=complete)
 
 
-def propose(tokens, records):
+def propose(tokens, records, *, body=None, words=None):
     """Match local curated lemma sequences exactly; never claim sense confirmation.
 
     Every record includes evidence from a versioned source; no built-in dictionary
     or remote lookups. Multiword matches are provisional until contextual review.
     """
-    found = []
+    if (body is None) != (words is None):
+        raise ValueError('body and words must be provided together')
+    if words is not None:
+        validate_tokens(words, tokens)
+    found = {}
     for record in records:
         keys = record['lemmas']
         if not isinstance(keys,list) or not keys or any(not isinstance(k,str) or not k for k in keys) or record['category'] not in CATEGORIES:
@@ -86,6 +91,58 @@ def propose(tokens, records):
             raise ValueError('lexicon record needs a cited source')
         for start in range(len(tokens)-len(keys)+1):
             chunk = tokens[start:start+len(keys)]
+            if len(keys) > 1:
+                if words is None:
+                    raise ValueError('multiword matching needs source boundaries')
+                if not contiguous(body, words[start:start+len(keys)]):
+                    continue
             if [t.get('lemma') for t in chunk] == keys and all(t.get('lemma_resolution')=='resolved' for t in chunk):
-                found.append(dict(category=record['category'], token_ids=[t['token_id'] for t in chunk], status='provisional', confidence='low', evidence=deepcopy(record['evidence'])))
-    return found
+                merge_proposal(found, record['category'], [t['token_id'] for t in chunk], record['evidence'])
+    return list(found.values())
+
+def contiguous(body, words):
+    """Only whitespace, within one stanza and adjacent source lines."""
+    return all(a.stanza == b.stanza and b.source_line - a.source_line in (0, 1)
+               and a.absolute_end < b.absolute_start
+               and body[a.absolute_end:b.absolute_start].isspace()
+               for a, b in zip(words, words[1:]))
+
+
+def merge_proposal(found, category, ids, evidence):
+    k = (category, tuple(ids))
+    item = found.setdefault(k, dict(category=category, token_ids=list(ids),
+                                   status='provisional', confidence='low', evidence=[]))
+    for e in evidence:
+        if e not in item['evidence']:
+            item['evidence'].append(deepcopy(e))
+
+
+def review_candidates(tokens, proposals, decisions=(), reviews=()):
+    """Explicit human/context decisions; no inference of a word's meaning.
+    Rejections are retained separately, not silently counted as neutral.
+    """
+    proposals = deepcopy(list(proposals))
+    apply(tokens, proposals)
+    by_key = {(x['category'], tuple(x['token_ids'])): x for x in proposals}
+    seen, rejected = set(), []
+    for d in decisions:
+        k = (d['category'], tuple(d['token_ids']))
+        if k not in by_key or k in seen or d['decision'] not in ('confirm', 'reject', 'dispute'):
+            raise ValueError('invalid candidate decision')
+        seen.add(k)
+        require_evidence(d['evidence'])
+        if not any(e['kind'] in REVIEW_KINDS for e in d['evidence']):
+            raise ValueError('context decision needs contextual evidence')
+        label = by_key[k]
+        label['evidence'].extend(deepcopy(d['evidence']))
+        if d['decision'] == 'reject':
+            rejected.append(by_key.pop(k))
+        elif d['decision'] == 'confirm':
+            label['status'] = 'supported'
+            label['confidence'] = 'medium'
+        else:
+            label['status'] = 'disputed'
+    result = apply(tokens, list(by_key.values()), reviews)
+    result['candidate_decisions'] = deepcopy(list(decisions))
+    result['rejected_candidates'] = rejected
+    return result
