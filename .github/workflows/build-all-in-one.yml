@@ -6,6 +6,7 @@ on:
     paths:
       - "00_MASTER_AGENT.md"
       - "AGENTS.md"
+      - "AUTHOR_CONTENT_POLICY.md"
       - "0*_*.md"
       - "1*_*.md"
       - "20_USER_GUIDE.md"

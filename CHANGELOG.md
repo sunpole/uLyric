@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.1 — 2026-12-05
+
+- Enforced the technical-only public repository boundary, including GitHub discussions, CI logs and artifacts.
+- Synchronized privacy policy across the master, routing, QA, generated fallback and project instructions.
+- Included privacy-policy changes in the combined-instructions build trigger.
+- Formalized macOS downloadable-file workflow, safe clipboard reports, and verified backups before destructive changes.
+
 ## 2.1.0 — 2026-08-27
 
 - Preserved and formalized the strongest UX from early real use: full-poem diagnostic analysis before rewriting.
