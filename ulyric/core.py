@@ -61,12 +61,20 @@ def resolve(word, dictionary, context=None):
     known = [c for c in options if c['raw'].get('known') is True]
     selected = known
     decision = 'rule'
+    ordinal_agreement = False
     if word.surface.isdecimal():
         selected = [candidate('numeral', word.surface, 'numeric-rule', upos='NUM')]
         options.extend(selected)
     elif context is not None:
         options.append(context)
         selected = [c for c in known if c['report_category'] == context['report_category']]
+        if context['upos'] == 'ADJ' and context['report_category'] == 'adjective':
+            adjectival = [c for c in known if c['lemma'] == context['lemma']
+                          and c['raw'].get('grammemes') and 'ADJF' in c['raw']['grammemes']]
+            ordinal_agreement = bool(adjectival) and all(
+                c['report_category'] == 'numeral' and 'Anum' in c['raw']['grammemes'] for c in adjectival)
+            if ordinal_agreement:
+                selected = adjectival
         if selected:
             decision = 'agreed'
         else:
@@ -80,10 +88,13 @@ def resolve(word, dictionary, context=None):
     # Do not silently normalize an explicitly written ё into е.
     if lemma and 'ё' in key(word.surface) and key(word.surface).replace('ё', 'е') == lemma:
         lemma = None
-    chosen = context if context is not None and pos == context['report_category'] else (selected[0] if len(selected) == 1 else None)
+    chosen = context if context is not None and (ordinal_agreement or pos == context['report_category']) else (selected[0] if len(selected) == 1 else None)
     if pos is None or lemma is None:
         decision = 'unresolved'
     evidence = [dict(kind='rule', source='morphology-1', version='1', note='numeric / known dictionary consensus / exact context agreement; otherwise unresolved')]
+    if ordinal_agreement:
+        evidence.append(dict(kind='rule', source='OpenCorpora Anum + UD ADJ', version='1',
+                             note='Same adjectival lemma and unambiguous ordinal dictionary marker.'))
     return dict(token_id=word.token_id, source_line=word.source_line, verse_line=word.verse_line,
                 start=word.start, end=word.end, surface=word.surface, form_key=key(word.surface),
                 lemma=lemma, report_category=pos or 'other', upos=chosen['upos'] if chosen else None,

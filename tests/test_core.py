@@ -4,6 +4,18 @@ from ulyric.adapters import align, ud_category
 
 
 class Core(unittest.TestCase):
+    def test_ordinal_requires_context_lemma_and_known_marker(self):
+        word = tokenize(['Первое'])[1][0]
+        ordinal = candidate('numeral','первый','pymorphy3',raw={'known':True,'grammemes':['ADJF','Anum']})
+        noun = candidate('noun','первое','pymorphy3',raw={'known':True,'grammemes':['NOUN']})
+        ctx = candidate('adjective','первый','stanza',upos='ADJ')
+        result = resolve(word,[ordinal,noun],ctx)
+        self.assertEqual((result['report_category'],result['lemma'],result['upos']),('numeral','первый','ADJ'))
+        self.assertIsNone(resolve(word,[ordinal,noun],dict(ctx,lemma='иной'))['lemma'])
+        ordinary = candidate('adjective','первый','pymorphy3',raw={'known':True,'grammemes':['ADJF']})
+        self.assertEqual(resolve(word,[ordinal,ordinary],ctx)['report_category'],'adjective')
+        self.assertEqual(resolve(word,[ordinal,noun],dict(ctx,upos='NOUN',report_category='noun',lemma='первое'))['report_category'],'noun')
+
     def test_positions(self):
         body, words = tokenize(['Ёж, кто-то.', '', 'Три 12.'], [2,3,4])
         self.assertEqual([w.surface for w in words], ['Ёж','кто-то','Три','12'])
