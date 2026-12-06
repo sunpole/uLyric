@@ -2,6 +2,8 @@
 
 ## Unreleased — 2.4.0
 
+- Continuity 1.2 candidate: separate ten-turn archive blocks from chat duration; optional handoff, private opt-in format profile, confirmed examples, and continuity regression expectations. No release or author acceptance claimed.
+
 - P02: formalized morphology/lexicon rules, metric definitions, ambiguity handling, regression expectations and routing. No corpus analysis or release performed. See DEVELOPMENT_STATUS.md.
 
 ## 2.3.0 — 2026-12-05
